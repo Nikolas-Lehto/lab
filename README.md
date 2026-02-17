@@ -4,4 +4,5 @@ Just some configuration files for my homelab. You probably shouldn't use these a
 
 ## License
 
-Copyright 2026 Nikolas Lehto <[nikolas@testausserveri.fi](mailto:nikolas@testausserveri.fi)>. Licensed under the MIT No Attribution license. 
+Copyright 2026 Nikolas Lehto <[nikolas@testausserveri.fi](mailto:nikolas@testausserveri.fi)>.
+Licensed under the MIT No Attribution license. 
