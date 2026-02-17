@@ -1,0 +1,40 @@
+services:
+  caddy:
+    image: caddy:latest
+    ports:
+      - 80:80
+      - 443:443
+      - 433:433/udp
+
+    networks:
+      - lldap_network
+
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  lldap:
+    image: lldap/lldap:stable
+
+    volumes:
+      - "lldap_data:/data"
+
+    networks:
+      - lldap_network
+
+    environment:
+      TZ: Europe/Helsinki
+      LLDAP_JWT_SECRET: 'dw3eys6)i^K(bJwh:tA|J{K&lG+|^=S/'
+      LLDAP_KEY_SEED: 'A(_T}Zx33Uw%olRI8nrrZ?;cRatWFQR?'
+      LLDAP_LDAP_BASE_DN: dc=example,dc=com
+      LLDAP_LDAP_USER_PASS: CHANGE_ME
+
+volumes:
+  lldap_data:
+  caddy_data:
+  caddy_config:
+
+networks:
+  lldap_network:
+    driver: bridge

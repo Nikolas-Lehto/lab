@@ -1,0 +1,3 @@
+ldap.kasa.local {
+	reverse_proxy http://lldap:17170
+}
